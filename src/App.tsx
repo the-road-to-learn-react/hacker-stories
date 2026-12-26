@@ -30,11 +30,15 @@ function App() {
     },
   ];
 
+  const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
+    console.log(event.target.value);
+  };
+
   return (
     <div>
       <h1>My Hacker Stories</h1>
 
-      <Search />
+      <Search onSearch={handleSearch} />
 
       <hr />
 
@@ -43,11 +47,17 @@ function App() {
   );
 }
 
-function Search() {
+type SearchProps = {
+  onSearch: (event: ChangeEvent<HTMLInputElement>) => void;
+};
+
+function Search(props: SearchProps) {
   const [searchTerm, setSearchTerm] = useState('');
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
+
+    props.onSearch(event);
   };
 
   return (
