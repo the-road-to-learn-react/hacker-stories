@@ -11,10 +11,7 @@ describe('LastSearches', () => {
 
     render(
       <LastSearches
-        lastSearches={[
-          { term: 'React', page: 0 },
-          { term: 'Redux', page: 0 },
-        ]}
+        lastSearches={[{ term: 'React' }, { term: 'Redux' }]}
         onLastSearch={handleLastSearch}
       />
     );

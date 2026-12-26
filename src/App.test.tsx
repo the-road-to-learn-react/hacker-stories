@@ -1,3 +1,7 @@
+import {
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import axios from 'axios';
@@ -35,11 +39,23 @@ const mockPage = (hits: Story[], page: number, nbPages: number) => {
 const API_ENDPOINT =
   'https://hn.algolia.com/api/v1/search?tags=story&query=';
 
+const renderApp = () => {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+
+  render(
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
+  );
+};
+
 describe('App', () => {
   it('fetches stories and renders them', async () => {
     mockPage([storyOne, storyTwo], 0, 1);
 
-    render(<App />);
+    renderApp();
 
     expect(
       screen.getByRole('heading', { name: 'My Hacker Stories' })
@@ -61,26 +77,23 @@ describe('App', () => {
   });
 
   it('shows an error message when the request fails', async () => {
-    const error = new Error('Network Error');
-    const consoleError = vi
-      .spyOn(console, 'error')
-      .mockImplementation(() => {});
-    vi.mocked(axios.get).mockRejectedValueOnce(error);
+    vi.mocked(axios.get).mockRejectedValueOnce(
+      new Error('Network Error')
+    );
 
-    render(<App />);
+    renderApp();
 
     expect(
       await screen.findByText('Something went wrong ...')
     ).toBeInTheDocument();
     expect(screen.queryByText('Loading ...')).not.toBeInTheDocument();
-    expect(consoleError).toHaveBeenCalledWith(error);
   });
 
   it('removes a story', async () => {
     const user = userEvent.setup();
     mockPage([storyOne, storyTwo], 0, 1);
 
-    render(<App />);
+    renderApp();
 
     const buttons = await screen.findAllByRole('button', {
       name: 'Dismiss',
@@ -97,7 +110,7 @@ describe('App', () => {
     mockPage([storyTwo], 0, 1);
     mockPage([storyOne], 0, 1);
 
-    render(<App />);
+    renderApp();
     await screen.findByRole('link', { name: 'React' });
 
     const input = screen.getByLabelText('Search:');
@@ -129,13 +142,26 @@ describe('App', () => {
     );
   });
 
+  it('submits the same term again', async () => {
+    const user = userEvent.setup();
+    mockPage([storyOne], 0, 1);
+    mockPage([storyTwo], 0, 1);
+
+    renderApp();
+    await screen.findByText('React');
+
+    await user.click(screen.getByRole('button', { name: 'Submit' }));
+
+    expect(await screen.findByText('Redux')).toBeInTheDocument();
+  });
+
   it('remembers only the last five searches', async () => {
     const user = userEvent.setup();
     vi.mocked(axios.get).mockResolvedValue({
       data: { hits: [], page: 0, nbPages: 0 },
     });
 
-    render(<App />);
+    renderApp();
 
     const input = screen.getByLabelText('Search:');
     for (const term of ['A', 'B', 'C', 'D', 'E', 'F']) {
@@ -158,7 +184,7 @@ describe('App', () => {
     const user = userEvent.setup();
     mockPage([], 0, 0);
 
-    render(<App />);
+    renderApp();
 
     const input = screen.getByLabelText('Search:');
     for (const term of ['Redux', 'Redux', 'CSS']) {
@@ -177,7 +203,7 @@ describe('App', () => {
     mockPage([storyOne], 0, 2);
     mockPage([storyTwo], 1, 2);
 
-    render(<App />);
+    renderApp();
 
     await user.click(
       await screen.findByRole('button', { name: 'More' })
@@ -197,7 +223,7 @@ describe('App', () => {
     localStorage.setItem('search', 'Redux');
     mockPage([storyTwo], 0, 1);
 
-    render(<App />);
+    renderApp();
 
     expect(screen.getByLabelText('Search:')).toHaveValue('Redux');
     expect(axios.get).toHaveBeenCalledWith(

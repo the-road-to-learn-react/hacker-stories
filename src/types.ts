@@ -9,5 +9,4 @@ export type Story = {
 
 export type Search = {
   term: string;
-  page: number;
 };
