@@ -27,6 +27,14 @@ const getTitles = () =>
   screen.getAllByRole('link').map((link) => link.textContent);
 
 describe('List', () => {
+  it('matches the snapshot', () => {
+    const { container } = render(
+      <List list={stories} onRemoveItem={vi.fn()} />
+    );
+
+    expect(container.firstChild).toMatchSnapshot();
+  });
+
   it('renders all properties of a story', () => {
     render(<List list={[stories[0]]} onRemoveItem={vi.fn()} />);
 

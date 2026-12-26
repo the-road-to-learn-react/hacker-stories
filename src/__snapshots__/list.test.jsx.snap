@@ -1,0 +1,89 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`List > matches the snapshot 1`] = `
+<ul>
+  <li>
+    <span>
+      <button
+        type="button"
+      >
+        Title
+      </button>
+    </span>
+    <span>
+      <button
+        type="button"
+      >
+        Author
+      </button>
+    </span>
+    <span>
+      <button
+        type="button"
+      >
+        Comments
+      </button>
+    </span>
+    <span>
+      <button
+        type="button"
+      >
+        Points
+      </button>
+    </span>
+    <span>
+      Actions
+    </span>
+  </li>
+  <li>
+    <span>
+      <a
+        href="https://react.dev/"
+      >
+        React
+      </a>
+    </span>
+    <span>
+      Jordan Walke
+    </span>
+    <span>
+      3
+    </span>
+    <span>
+      4
+    </span>
+    <span>
+      <button
+        type="button"
+      >
+        Dismiss
+      </button>
+    </span>
+  </li>
+  <li>
+    <span>
+      <a
+        href="https://redux.js.org/"
+      >
+        Redux
+      </a>
+    </span>
+    <span>
+      Dan Abramov, Andrew Clark
+    </span>
+    <span>
+      2
+    </span>
+    <span>
+      5
+    </span>
+    <span>
+      <button
+        type="button"
+      >
+        Dismiss
+      </button>
+    </span>
+  </li>
+</ul>
+`;
