@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { ChangeEvent, ReactNode, SubmitEvent } from 'react';
+import type { ChangeEvent, ReactNode } from 'react';
 import axios from 'axios';
 
 type Story = {
@@ -139,12 +139,8 @@ function App() {
     setSearchTerm(event.target.value);
   };
 
-  const handleSearchSubmit = (
-    event: SubmitEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault();
-
-    setSearch({ term: searchTerm });
+  const searchAction = (formData: FormData) => {
+    setSearch({ term: formData.get('search') as string });
   };
 
   return (
@@ -154,7 +150,7 @@ function App() {
       <SearchForm
         searchTerm={searchTerm}
         onSearchInput={handleSearchInput}
-        onSearchSubmit={handleSearchSubmit}
+        searchAction={searchAction}
       />
 
       <hr />
@@ -173,16 +169,16 @@ function App() {
 type SearchFormProps = {
   searchTerm: string;
   onSearchInput: (event: ChangeEvent<HTMLInputElement>) => void;
-  onSearchSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
+  searchAction: (formData: FormData) => void;
 };
 
 function SearchForm({
   searchTerm,
   onSearchInput,
-  onSearchSubmit,
+  searchAction,
 }: SearchFormProps) {
   return (
-    <form onSubmit={onSearchSubmit}>
+    <form action={searchAction}>
       <InputWithLabel
         id="search"
         value={searchTerm}
@@ -231,6 +227,7 @@ function InputWithLabel({
       <input
         ref={inputRef}
         id={id}
+        name={id}
         type={type}
         value={value}
         onChange={onInputChange}
