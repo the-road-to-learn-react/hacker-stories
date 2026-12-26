@@ -2,41 +2,13 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 
 type Story = {
-  objectID: number;
+  objectID: string;
   title: string;
-  url: string;
+  url?: string;
   author: string;
   num_comments: number;
   points: number;
 };
-
-const initialStories = [
-  {
-    title: 'React',
-    url: 'https://react.dev/',
-    author: 'Jordan Walke',
-    num_comments: 3,
-    points: 4,
-    objectID: 0,
-  },
-  {
-    title: 'Redux',
-    url: 'https://redux.js.org/',
-    author: 'Dan Abramov, Andrew Clark',
-    num_comments: 2,
-    points: 5,
-    objectID: 1,
-  },
-];
-
-function getAsyncStories() {
-  return new Promise<{ data: { stories: Story[] } }>((resolve) =>
-    setTimeout(
-      () => resolve({ data: { stories: initialStories } }),
-      2000
-    )
-  );
-}
 
 type StoriesState = {
   data: Story[];
@@ -96,6 +68,13 @@ function useStorageState(key: string, initialState: string) {
   return [value, setValue] as const;
 }
 
+type StoriesResponse = {
+  hits: Story[];
+};
+
+const API_ENDPOINT =
+  'https://hn.algolia.com/api/v1/search?tags=story&query=';
+
 function App() {
   const [searchTerm, setSearchTerm] = useStorageState(
     'search',
@@ -111,11 +90,20 @@ function App() {
   useEffect(() => {
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
 
-    getAsyncStories()
-      .then((result) => {
+    fetch(`${API_ENDPOINT}react`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(
+            `Request failed with status code ${response.status}`
+          );
+        }
+
+        return response.json();
+      })
+      .then((result: StoriesResponse) => {
         dispatchStories({
           type: 'STORIES_FETCH_SUCCESS',
-          payload: result.data.stories,
+          payload: result.hits,
         });
       })
       .catch((error) => {
