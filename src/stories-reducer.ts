@@ -7,7 +7,7 @@ type StoriesState = {
   isError: boolean;
 };
 
-type StoriesAction =
+export type StoriesAction =
   | { type: 'STORIES_FETCH_INIT' }
   | {
       type: 'STORIES_FETCH_SUCCESS';
