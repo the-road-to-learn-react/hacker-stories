@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import type { Story } from './types';
+import XMark from './x-mark.svg?react';
 
 type SortKey = 'NONE' | 'TITLE' | 'AUTHOR' | 'COMMENT' | 'POINT';
 
@@ -113,9 +114,10 @@ function Item({ item, onRemoveItem }: ItemProps) {
         <button
           type="button"
           className="button button_small"
+          aria-label="Dismiss"
           onClick={() => onRemoveItem(item)}
         >
-          Dismiss
+          <XMark width="18" height="18" />
         </button>
       </span>
     </li>
