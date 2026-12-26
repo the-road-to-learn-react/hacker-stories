@@ -88,9 +88,11 @@ function App() {
   });
 
   useEffect(() => {
+    if (!searchTerm) return;
+
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
 
-    fetch(`${API_ENDPOINT}react`)
+    fetch(`${API_ENDPOINT}${encodeURIComponent(searchTerm)}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error(
@@ -110,7 +112,7 @@ function App() {
         console.error(error);
         dispatchStories({ type: 'STORIES_FETCH_FAILURE' });
       });
-  }, []);
+  }, [searchTerm]);
 
   const handleRemoveStory = (item: Story) => {
     dispatchStories({
@@ -122,10 +124,6 @@ function App() {
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
   };
-
-  const searchedStories = stories.data.filter((story) =>
-    story.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <div>
@@ -147,10 +145,7 @@ function App() {
       {stories.isLoading ? (
         <p>Loading ...</p>
       ) : (
-        <List
-          list={searchedStories}
-          onRemoveItem={handleRemoveStory}
-        />
+        <List list={stories.data} onRemoveItem={handleRemoveStory} />
       )}
     </div>
   );
