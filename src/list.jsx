@@ -29,25 +29,41 @@ function List({ list, onRemoveItem }) {
     : sortFunction(list);
 
   return (
-    <ul>
-      <li>
+    <ul className="list">
+      <li className="item">
         <span>
-          <button type="button" onClick={() => handleSort('TITLE')}>
+          <button
+            type="button"
+            className="button button_small"
+            onClick={() => handleSort('TITLE')}
+          >
             Title
           </button>
         </span>
         <span>
-          <button type="button" onClick={() => handleSort('AUTHOR')}>
+          <button
+            type="button"
+            className="button button_small"
+            onClick={() => handleSort('AUTHOR')}
+          >
             Author
           </button>
         </span>
         <span>
-          <button type="button" onClick={() => handleSort('COMMENT')}>
+          <button
+            type="button"
+            className="button button_small"
+            onClick={() => handleSort('COMMENT')}
+          >
             Comments
           </button>
         </span>
         <span>
-          <button type="button" onClick={() => handleSort('POINT')}>
+          <button
+            type="button"
+            className="button button_small"
+            onClick={() => handleSort('POINT')}
+          >
             Points
           </button>
         </span>
@@ -67,7 +83,7 @@ function List({ list, onRemoveItem }) {
 
 function Item({ item, onRemoveItem }) {
   return (
-    <li>
+    <li className="item">
       <span>
         <a href={item.url}>{item.title}</a>
       </span>
@@ -75,7 +91,11 @@ function Item({ item, onRemoveItem }) {
       <span>{item.num_comments}</span>
       <span>{item.points}</span>
       <span>
-        <button type="button" onClick={() => onRemoveItem(item)}>
+        <button
+          type="button"
+          className="button button_small"
+          onClick={() => onRemoveItem(item)}
+        >
           Dismiss
         </button>
       </span>

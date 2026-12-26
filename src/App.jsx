@@ -6,6 +6,7 @@ import { List } from './list';
 import { SearchForm } from './search-form';
 import { storiesReducer } from './stories-reducer';
 import { useStorageState } from './use-storage-state';
+import './App.css';
 
 const API_ENDPOINT =
   'https://hn.algolia.com/api/v1/search?tags=story&query=';
@@ -95,8 +96,8 @@ function App() {
   };
 
   return (
-    <div>
-      <h1>My Hacker Stories</h1>
+    <div className="container">
+      <h1 className="headline">My Hacker Stories</h1>
 
       <SearchForm
         searchTerm={searchTerm}
@@ -118,7 +119,11 @@ function App() {
       {stories.isLoading && <p>Loading ...</p>}
 
       {stories.hasMore && (
-        <button type="button" onClick={handleMore}>
+        <button
+          type="button"
+          className="button button_large"
+          onClick={handleMore}
+        >
           More
         </button>
       )}
