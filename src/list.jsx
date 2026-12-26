@@ -30,24 +30,40 @@ function List({ list, onRemoveItem }) {
 
   return (
     <ul>
-      <li>
-        <span>
-          <button type="button" onClick={() => handleSort('TITLE')}>
+      <li className="grid grid-cols-4 items-center gap-2 py-1 sm:grid-cols-[4fr_3fr_80px_80px_80px]">
+        <span className="col-span-full sm:col-auto">
+          <button
+            type="button"
+            className="cursor-pointer border px-1 text-xs hover:bg-black hover:text-white"
+            onClick={() => handleSort('TITLE')}
+          >
             Title
           </button>
         </span>
         <span>
-          <button type="button" onClick={() => handleSort('AUTHOR')}>
+          <button
+            type="button"
+            className="cursor-pointer border px-1 text-xs hover:bg-black hover:text-white"
+            onClick={() => handleSort('AUTHOR')}
+          >
             Author
           </button>
         </span>
         <span>
-          <button type="button" onClick={() => handleSort('COMMENT')}>
+          <button
+            type="button"
+            className="cursor-pointer border px-1 text-xs hover:bg-black hover:text-white"
+            onClick={() => handleSort('COMMENT')}
+          >
             Comments
           </button>
         </span>
         <span>
-          <button type="button" onClick={() => handleSort('POINT')}>
+          <button
+            type="button"
+            className="cursor-pointer border px-1 text-xs hover:bg-black hover:text-white"
+            onClick={() => handleSort('POINT')}
+          >
             Points
           </button>
         </span>
@@ -67,15 +83,24 @@ function List({ list, onRemoveItem }) {
 
 function Item({ item, onRemoveItem }) {
   return (
-    <li>
-      <span>
-        <a href={item.url}>{item.title}</a>
+    <li className="grid grid-cols-4 items-center gap-2 py-1 sm:grid-cols-[4fr_3fr_80px_80px_80px]">
+      <span className="col-span-full truncate sm:col-auto">
+        <a
+          className="underline focus-visible:-outline-offset-2"
+          href={item.url}
+        >
+          {item.title}
+        </a>
       </span>
-      <span>{item.author}</span>
+      <span className="truncate">{item.author}</span>
       <span>{item.num_comments}</span>
       <span>{item.points}</span>
       <span>
-        <button type="button" onClick={() => onRemoveItem(item)}>
+        <button
+          type="button"
+          className="cursor-pointer border px-1 text-xs hover:bg-black hover:text-white"
+          onClick={() => onRemoveItem(item)}
+        >
           Dismiss
         </button>
       </span>

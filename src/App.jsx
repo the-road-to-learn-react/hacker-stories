@@ -95,8 +95,10 @@ function App() {
   };
 
   return (
-    <div>
-      <h1>My Hacker Stories</h1>
+    <div className="min-h-screen bg-linear-to-l from-cyan-100 to-blue-300 p-5">
+      <h1 className="my-8 text-5xl font-light tracking-wide">
+        My Hacker Stories
+      </h1>
 
       <SearchForm
         searchTerm={searchTerm}
@@ -109,7 +111,7 @@ function App() {
         onLastSearch={handleLastSearch}
       />
 
-      <hr />
+      <hr className="my-2" />
 
       {stories.isError && <p>Something went wrong ...</p>}
 
@@ -118,7 +120,11 @@ function App() {
       {stories.isLoading && <p>Loading ...</p>}
 
       {stories.hasMore && (
-        <button type="button" onClick={handleMore}>
+        <button
+          type="button"
+          className="cursor-pointer border p-2 hover:bg-black hover:text-white"
+          onClick={handleMore}
+        >
           More
         </button>
       )}
