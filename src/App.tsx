@@ -236,15 +236,61 @@ function InputWithLabel({
   );
 }
 
+type SortKey = 'NONE' | 'TITLE' | 'AUTHOR' | 'COMMENT' | 'POINT';
+
+const SORTS: Record<SortKey, (list: Story[]) => Story[]> = {
+  NONE: (list) => list,
+  TITLE: (list) =>
+    list.toSorted((a, b) => a.title.localeCompare(b.title)),
+  AUTHOR: (list) =>
+    list.toSorted((a, b) => a.author.localeCompare(b.author)),
+  COMMENT: (list) =>
+    list.toSorted((a, b) => b.num_comments - a.num_comments),
+  POINT: (list) => list.toSorted((a, b) => b.points - a.points),
+};
+
 type ListProps = {
   list: Story[];
   onRemoveItem: (item: Story) => void;
 };
 
 function List({ list, onRemoveItem }: ListProps) {
+  const [sort, setSort] = useState<SortKey>('NONE');
+
+  const handleSort = (sortKey: SortKey) => {
+    setSort(sortKey);
+  };
+
+  const sortFunction = SORTS[sort];
+  const sortedList = sortFunction(list);
+
   return (
     <ul>
-      {list.map((item) => (
+      <li>
+        <span>
+          <button type="button" onClick={() => handleSort('TITLE')}>
+            Title
+          </button>
+        </span>
+        <span>
+          <button type="button" onClick={() => handleSort('AUTHOR')}>
+            Author
+          </button>
+        </span>
+        <span>
+          <button type="button" onClick={() => handleSort('COMMENT')}>
+            Comments
+          </button>
+        </span>
+        <span>
+          <button type="button" onClick={() => handleSort('POINT')}>
+            Points
+          </button>
+        </span>
+        <span>Actions</span>
+      </li>
+
+      {sortedList.map((item) => (
         <Item
           key={item.objectID}
           item={item}
