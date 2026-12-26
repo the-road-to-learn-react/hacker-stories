@@ -238,6 +238,11 @@ function InputWithLabel({
 
 type SortKey = 'NONE' | 'TITLE' | 'AUTHOR' | 'COMMENT' | 'POINT';
 
+type Sort = {
+  sortKey: SortKey;
+  isReverse: boolean;
+};
+
 const SORTS: Record<SortKey, (list: Story[]) => Story[]> = {
   NONE: (list) => list,
   TITLE: (list) =>
@@ -255,14 +260,21 @@ type ListProps = {
 };
 
 function List({ list, onRemoveItem }: ListProps) {
-  const [sort, setSort] = useState<SortKey>('NONE');
+  const [sort, setSort] = useState<Sort>({
+    sortKey: 'NONE',
+    isReverse: false,
+  });
 
   const handleSort = (sortKey: SortKey) => {
-    setSort(sortKey);
+    const isReverse = sort.sortKey === sortKey && !sort.isReverse;
+
+    setSort({ sortKey, isReverse });
   };
 
-  const sortFunction = SORTS[sort];
-  const sortedList = sortFunction(list);
+  const sortFunction = SORTS[sort.sortKey];
+  const sortedList = sort.isReverse
+    ? sortFunction(list).toReversed()
+    : sortFunction(list);
 
   return (
     <ul>
