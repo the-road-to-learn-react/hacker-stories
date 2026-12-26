@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, ReactNode } from 'react';
 
 type Story = {
   objectID: number;
@@ -61,10 +61,11 @@ function App() {
 
       <InputWithLabel
         id="search"
-        label="Search"
         value={searchTerm}
         onInputChange={handleSearch}
-      />
+      >
+        <strong>Search:</strong>
+      </InputWithLabel>
 
       <hr />
 
@@ -75,22 +76,22 @@ function App() {
 
 type InputWithLabelProps = {
   id: string;
-  label: string;
   value: string;
   type?: string;
   onInputChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  children: ReactNode;
 };
 
 function InputWithLabel({
   id,
-  label,
   value,
   type = 'text',
   onInputChange,
+  children,
 }: InputWithLabelProps) {
   return (
     <>
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>{children}</label>
       &nbsp;
       <input
         id={id}
