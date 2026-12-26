@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 
 type Story = {
@@ -38,6 +38,24 @@ function getAsyncStories() {
   );
 }
 
+type StoriesAction =
+  | { type: 'SET_STORIES'; payload: Story[] }
+  | { type: 'REMOVE_STORY'; payload: Story };
+
+function storiesReducer(
+  state: Story[],
+  action: StoriesAction
+): Story[] {
+  switch (action.type) {
+    case 'SET_STORIES':
+      return action.payload;
+    case 'REMOVE_STORY':
+      return state.filter(
+        (story) => action.payload.objectID !== story.objectID
+      );
+  }
+}
+
 function useStorageState(key: string, initialState: string) {
   const [value, setValue] = useState(
     localStorage.getItem(key) ?? initialState
@@ -56,14 +74,17 @@ function App() {
     'React'
   );
 
-  const [stories, setStories] = useState<Story[]>([]);
+  const [stories, dispatchStories] = useReducer(storiesReducer, []);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
   useEffect(() => {
     getAsyncStories()
       .then((result) => {
-        setStories(result.data.stories);
+        dispatchStories({
+          type: 'SET_STORIES',
+          payload: result.data.stories,
+        });
         setIsLoading(false);
       })
       .catch((error) => {
@@ -73,11 +94,10 @@ function App() {
   }, []);
 
   const handleRemoveStory = (item: Story) => {
-    const newStories = stories.filter(
-      (story) => item.objectID !== story.objectID
-    );
-
-    setStories(newStories);
+    dispatchStories({
+      type: 'REMOVE_STORY',
+      payload: item,
+    });
   };
 
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
