@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 import type { Story } from './types';
 
@@ -25,7 +25,7 @@ type ListProps = {
   onRemoveItem: (item: Story) => void;
 };
 
-function List({ list, onRemoveItem }: ListProps) {
+const List = memo(function List({ list, onRemoveItem }: ListProps) {
   const [sort, setSort] = useState<Sort>({
     sortKey: 'NONE',
     isReverse: false,
@@ -77,7 +77,7 @@ function List({ list, onRemoveItem }: ListProps) {
       ))}
     </ul>
   );
-}
+});
 
 type ItemProps = {
   item: Story;

@@ -41,13 +41,15 @@ describe('App', () => {
 
     render(<App />);
 
-    expect(
-      screen.getByRole('heading', { name: 'My Hacker Stories' })
-    ).toBeInTheDocument();
     expect(screen.getByText('Loading ...')).toBeInTheDocument();
 
     expect(await screen.findByText('React')).toBeInTheDocument();
     expect(screen.getByText('Redux')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: 'My Hacker Stories with 5 comments',
+      })
+    ).toBeInTheDocument();
     expect(screen.queryByText('Loading ...')).not.toBeInTheDocument();
     expect(
       screen.queryByText('Something went wrong ...')

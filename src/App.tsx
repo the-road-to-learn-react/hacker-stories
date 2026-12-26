@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useReducer, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
+} from 'react';
 import type { ChangeEvent } from 'react';
 import axios from 'axios';
 
@@ -20,6 +26,10 @@ const API_ENDPOINT =
 
 function getUrl(search: Search) {
   return `${API_ENDPOINT}${encodeURIComponent(search.term)}&page=${search.page}`;
+}
+
+function getSumComments(stories: Story[]) {
+  return stories.reduce((sum, story) => sum + story.num_comments, 0);
 }
 
 function App() {
@@ -69,12 +79,12 @@ function App() {
     handleFetchStories();
   }, [handleFetchStories]);
 
-  const handleRemoveStory = (item: Story) => {
+  const handleRemoveStory = useCallback((item: Story) => {
     dispatchStories({
       type: 'REMOVE_STORY',
       payload: item,
     });
-  };
+  }, []);
 
   const handleSearchInput = (
     event: ChangeEvent<HTMLInputElement>
@@ -104,9 +114,14 @@ function App() {
     handleSearch(search.term, search.page + 1);
   };
 
+  const sumComments = useMemo(
+    () => getSumComments(stories.data),
+    [stories.data]
+  );
+
   return (
     <div>
-      <h1>My Hacker Stories</h1>
+      <h1>My Hacker Stories with {sumComments} comments</h1>
 
       <SearchForm
         searchTerm={searchTerm}
