@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 function useStorageState(key, initialState) {
   const [value, setValue] = useState(
@@ -52,6 +52,7 @@ function App() {
       <InputWithLabel
         id="search"
         value={searchTerm}
+        isFocused
         onInputChange={handleSearch}
       >
         <strong>Search:</strong>
@@ -69,13 +70,23 @@ function InputWithLabel({
   value,
   type = 'text',
   onInputChange,
+  isFocused,
   children,
 }) {
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isFocused && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isFocused]);
+
   return (
     <>
       <label htmlFor={id}>{children}</label>
       &nbsp;
       <input
+        ref={inputRef}
         id={id}
         type={type}
         value={value}
