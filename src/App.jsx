@@ -51,10 +51,11 @@ function App() {
 
       <InputWithLabel
         id="search"
-        label="Search"
         value={searchTerm}
         onInputChange={handleSearch}
-      />
+      >
+        <strong>Search:</strong>
+      </InputWithLabel>
 
       <hr />
 
@@ -65,14 +66,14 @@ function App() {
 
 function InputWithLabel({
   id,
-  label,
   value,
   type = 'text',
   onInputChange,
+  children,
 }) {
   return (
     <>
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>{children}</label>
       &nbsp;
       <input
         id={id}
