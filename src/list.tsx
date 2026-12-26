@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import styles from './App.module.css';
 import type { Story } from './types';
 
 type SortKey = 'NONE' | 'TITLE' | 'AUTHOR' | 'COMMENT' | 'POINT';
@@ -43,12 +44,12 @@ function List({ list, onRemoveItem }: ListProps) {
     : sortFunction(list);
 
   return (
-    <ul className="list">
-      <li className="item">
+    <ul className={styles.list}>
+      <li className={styles.item}>
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('TITLE')}
           >
             Title
@@ -57,7 +58,7 @@ function List({ list, onRemoveItem }: ListProps) {
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('AUTHOR')}
           >
             Author
@@ -66,7 +67,7 @@ function List({ list, onRemoveItem }: ListProps) {
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('COMMENT')}
           >
             Comments
@@ -75,7 +76,7 @@ function List({ list, onRemoveItem }: ListProps) {
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('POINT')}
           >
             Points
@@ -102,7 +103,7 @@ type ItemProps = {
 
 function Item({ item, onRemoveItem }: ItemProps) {
   return (
-    <li className="item">
+    <li className={styles.item}>
       <span>
         <a href={item.url}>{item.title}</a>
       </span>
@@ -112,7 +113,7 @@ function Item({ item, onRemoveItem }: ItemProps) {
       <span>
         <button
           type="button"
-          className="button button_small"
+          className={`${styles.button} ${styles.button_small}`}
           onClick={() => onRemoveItem(item)}
         >
           Dismiss

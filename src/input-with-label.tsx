@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 
+import styles from './App.module.css';
+
 type InputWithLabelProps = {
   id: string;
   value: string;
@@ -28,13 +30,13 @@ function InputWithLabel({
 
   return (
     <>
-      <label className="label" htmlFor={id}>
+      <label className={styles.label} htmlFor={id}>
         {children}
       </label>
       &nbsp;
       <input
         ref={inputRef}
-        className="input"
+        className={styles.input}
         id={id}
         name={id}
         type={type}
