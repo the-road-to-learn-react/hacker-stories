@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import XMark from './x-mark.svg?react';
+
 const SORTS = {
   NONE: (list) => list,
   TITLE: (list) =>
@@ -94,9 +96,10 @@ function Item({ item, onRemoveItem }) {
         <button
           type="button"
           className="button button_small"
+          aria-label="Dismiss"
           onClick={() => onRemoveItem(item)}
         >
-          Dismiss
+          <XMark width="18" height="18" />
         </button>
       </span>
     </li>
