@@ -19,6 +19,15 @@ const initialStories = [
   },
 ];
 
+function getAsyncStories() {
+  return new Promise((resolve) =>
+    setTimeout(
+      () => resolve({ data: { stories: initialStories } }),
+      2000
+    )
+  );
+}
+
 function useStorageState(key, initialState) {
   const [value, setValue] = useState(
     localStorage.getItem(key) ?? initialState
@@ -37,7 +46,13 @@ function App() {
     'React'
   );
 
-  const [stories, setStories] = useState(initialStories);
+  const [stories, setStories] = useState([]);
+
+  useEffect(() => {
+    getAsyncStories().then((result) => {
+      setStories(result.data.stories);
+    });
+  }, []);
 
   const handleRemoveStory = (item) => {
     const newStories = stories.filter(
