@@ -14,7 +14,7 @@ function SearchForm({
   searchAction,
 }: SearchFormProps) {
   return (
-    <form action={searchAction}>
+    <form className="form" action={searchAction}>
       <InputWithLabel
         id="search"
         value={searchTerm}
@@ -24,7 +24,11 @@ function SearchForm({
         <strong>Search:</strong>
       </InputWithLabel>
 
-      <button type="submit" disabled={!searchTerm}>
+      <button
+        type="submit"
+        className="button button_large"
+        disabled={!searchTerm}
+      >
         Submit
       </button>
     </form>

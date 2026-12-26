@@ -28,10 +28,13 @@ function InputWithLabel({
 
   return (
     <>
-      <label htmlFor={id}>{children}</label>
+      <label className="label" htmlFor={id}>
+        {children}
+      </label>
       &nbsp;
       <input
         ref={inputRef}
+        className="input"
         id={id}
         name={id}
         type={type}
