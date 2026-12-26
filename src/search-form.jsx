@@ -1,8 +1,9 @@
 import { InputWithLabel } from './input-with-label';
+import styles from './App.module.css';
 
 function SearchForm({ searchTerm, onSearchInput, searchAction }) {
   return (
-    <form className="form" action={searchAction}>
+    <form className={styles.form} action={searchAction}>
       <InputWithLabel
         id="search"
         value={searchTerm}
@@ -14,7 +15,7 @@ function SearchForm({ searchTerm, onSearchInput, searchAction }) {
 
       <button
         type="submit"
-        className="button button_large"
+        className={`${styles.button} ${styles.button_large}`}
         disabled={!searchTerm}
       >
         Submit

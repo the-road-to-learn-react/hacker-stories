@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 
+import styles from './App.module.css';
+
 function InputWithLabel({
   id,
   value,
@@ -18,13 +20,13 @@ function InputWithLabel({
 
   return (
     <>
-      <label className="label" htmlFor={id}>
+      <label className={styles.label} htmlFor={id}>
         {children}
       </label>
       &nbsp;
       <input
         ref={inputRef}
-        className="input"
+        className={styles.input}
         id={id}
         name={id}
         type={type}

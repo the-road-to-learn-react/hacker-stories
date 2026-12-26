@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import styles from './App.module.css';
+
 const SORTS = {
   NONE: (list) => list,
   TITLE: (list) =>
@@ -29,12 +31,12 @@ function List({ list, onRemoveItem }) {
     : sortFunction(list);
 
   return (
-    <ul className="list">
-      <li className="item">
+    <ul className={styles.list}>
+      <li className={styles.item}>
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('TITLE')}
           >
             Title
@@ -43,7 +45,7 @@ function List({ list, onRemoveItem }) {
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('AUTHOR')}
           >
             Author
@@ -52,7 +54,7 @@ function List({ list, onRemoveItem }) {
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('COMMENT')}
           >
             Comments
@@ -61,7 +63,7 @@ function List({ list, onRemoveItem }) {
         <span>
           <button
             type="button"
-            className="button button_small"
+            className={`${styles.button} ${styles.button_small}`}
             onClick={() => handleSort('POINT')}
           >
             Points
@@ -83,7 +85,7 @@ function List({ list, onRemoveItem }) {
 
 function Item({ item, onRemoveItem }) {
   return (
-    <li className="item">
+    <li className={styles.item}>
       <span>
         <a href={item.url}>{item.title}</a>
       </span>
@@ -93,7 +95,7 @@ function Item({ item, onRemoveItem }) {
       <span>
         <button
           type="button"
-          className="button button_small"
+          className={`${styles.button} ${styles.button_small}`}
           onClick={() => onRemoveItem(item)}
         >
           Dismiss

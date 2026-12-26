@@ -1,3 +1,5 @@
+import styles from './App.module.css';
+
 function LastSearches({ lastSearches, onLastSearch }) {
   return (
     <>
@@ -5,7 +7,7 @@ function LastSearches({ lastSearches, onLastSearch }) {
         <button
           key={search.term}
           type="button"
-          className="button button_small"
+          className={`${styles.button} ${styles.button_small}`}
           onClick={() => onLastSearch(search.term)}
         >
           {search.term}
