@@ -1,4 +1,10 @@
-import { useEffect, useReducer, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 
 function storiesReducer(state, action) {
   switch (action.type) {
@@ -60,7 +66,7 @@ function App() {
     isError: false,
   });
 
-  useEffect(() => {
+  const handleFetchStories = useCallback(() => {
     if (!searchTerm) return;
 
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
@@ -86,6 +92,10 @@ function App() {
         dispatchStories({ type: 'STORIES_FETCH_FAILURE' });
       });
   }, [searchTerm]);
+
+  useEffect(() => {
+    handleFetchStories();
+  }, [handleFetchStories]);
 
   const handleRemoveStory = (item) => {
     dispatchStories({
