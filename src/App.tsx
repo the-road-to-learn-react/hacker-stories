@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
+import axios from 'axios';
 
 type Story = {
   objectID: string;
@@ -108,20 +109,12 @@ function App() {
 
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
 
-    fetch(getUrl(search))
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(
-            `Request failed with status code ${response.status}`
-          );
-        }
-
-        return response.json();
-      })
-      .then((result: StoriesResponse) => {
+    axios
+      .get<StoriesResponse>(getUrl(search))
+      .then((result) => {
         dispatchStories({
           type: 'STORIES_FETCH_SUCCESS',
-          payload: result.hits,
+          payload: result.data.hits,
         });
       })
       .catch((error) => {
