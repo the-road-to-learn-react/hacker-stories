@@ -73,23 +73,22 @@ function App() {
     isError: false,
   });
 
-  const handleFetchStories = useCallback(() => {
+  const handleFetchStories = useCallback(async () => {
     if (!search.term) return;
 
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
 
-    axios
-      .get(getUrl(search))
-      .then((result) => {
-        dispatchStories({
-          type: 'STORIES_FETCH_SUCCESS',
-          payload: result.data.hits,
-        });
-      })
-      .catch((error) => {
-        console.error(error);
-        dispatchStories({ type: 'STORIES_FETCH_FAILURE' });
+    try {
+      const result = await axios.get(getUrl(search));
+
+      dispatchStories({
+        type: 'STORIES_FETCH_SUCCESS',
+        payload: result.data.hits,
       });
+    } catch (error) {
+      console.error(error);
+      dispatchStories({ type: 'STORIES_FETCH_FAILURE' });
+    }
   }, [search]);
 
   useEffect(() => {
