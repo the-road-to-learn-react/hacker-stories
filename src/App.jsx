@@ -54,11 +54,17 @@ function useStorageState(key, initialState) {
 const API_ENDPOINT =
   'https://hn.algolia.com/api/v1/search?tags=story&query=';
 
+function getUrl(search) {
+  return `${API_ENDPOINT}${encodeURIComponent(search.term)}`;
+}
+
 function App() {
   const [searchTerm, setSearchTerm] = useStorageState(
     'search',
     'React'
   );
+
+  const [search, setSearch] = useState({ term: searchTerm });
 
   const [stories, dispatchStories] = useReducer(storiesReducer, {
     data: [],
@@ -67,11 +73,11 @@ function App() {
   });
 
   const handleFetchStories = useCallback(() => {
-    if (!searchTerm) return;
+    if (!search.term) return;
 
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
 
-    fetch(`${API_ENDPOINT}${encodeURIComponent(searchTerm)}`)
+    fetch(getUrl(search))
       .then((response) => {
         if (!response.ok) {
           throw new Error(
@@ -91,7 +97,7 @@ function App() {
         console.error(error);
         dispatchStories({ type: 'STORIES_FETCH_FAILURE' });
       });
-  }, [searchTerm]);
+  }, [search]);
 
   useEffect(() => {
     handleFetchStories();
@@ -104,8 +110,12 @@ function App() {
     });
   };
 
-  const handleSearch = (event) => {
+  const handleSearchInput = (event) => {
     setSearchTerm(event.target.value);
+  };
+
+  const handleSearchSubmit = () => {
+    setSearch({ term: searchTerm });
   };
 
   return (
@@ -116,10 +126,18 @@ function App() {
         id="search"
         value={searchTerm}
         isFocused
-        onInputChange={handleSearch}
+        onInputChange={handleSearchInput}
       >
         <strong>Search:</strong>
       </InputWithLabel>
+
+      <button
+        type="button"
+        disabled={!searchTerm}
+        onClick={handleSearchSubmit}
+      >
+        Submit
+      </button>
 
       <hr />
 
