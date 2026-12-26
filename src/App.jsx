@@ -60,7 +60,7 @@ function App() {
 
 function Search({ search, onSearch }) {
   return (
-    <div>
+    <>
       <label htmlFor="search">Search: </label>
       <input
         id="search"
@@ -68,7 +68,7 @@ function Search({ search, onSearch }) {
         value={search}
         onChange={onSearch}
       />
-    </div>
+    </>
   );
 }
 
