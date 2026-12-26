@@ -10,6 +10,25 @@ type Story = {
   points: number;
 };
 
+const initialStories = [
+  {
+    title: 'React',
+    url: 'https://react.dev/',
+    author: 'Jordan Walke',
+    num_comments: 3,
+    points: 4,
+    objectID: 0,
+  },
+  {
+    title: 'Redux',
+    url: 'https://redux.js.org/',
+    author: 'Dan Abramov, Andrew Clark',
+    num_comments: 2,
+    points: 5,
+    objectID: 1,
+  },
+];
+
 function useStorageState(key: string, initialState: string) {
   const [value, setValue] = useState(
     localStorage.getItem(key) ?? initialState
@@ -23,29 +42,20 @@ function useStorageState(key: string, initialState: string) {
 }
 
 function App() {
-  const stories = [
-    {
-      title: 'React',
-      url: 'https://react.dev/',
-      author: 'Jordan Walke',
-      num_comments: 3,
-      points: 4,
-      objectID: 0,
-    },
-    {
-      title: 'Redux',
-      url: 'https://redux.js.org/',
-      author: 'Dan Abramov, Andrew Clark',
-      num_comments: 2,
-      points: 5,
-      objectID: 1,
-    },
-  ];
-
   const [searchTerm, setSearchTerm] = useStorageState(
     'search',
     'React'
   );
+
+  const [stories, setStories] = useState(initialStories);
+
+  const handleRemoveStory = (item: Story) => {
+    const newStories = stories.filter(
+      (story) => item.objectID !== story.objectID
+    );
+
+    setStories(newStories);
+  };
 
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
@@ -70,7 +80,7 @@ function App() {
 
       <hr />
 
-      <List list={searchedStories} />
+      <List list={searchedStories} onRemoveItem={handleRemoveStory} />
     </div>
   );
 }
@@ -117,13 +127,18 @@ function InputWithLabel({
 
 type ListProps = {
   list: Story[];
+  onRemoveItem: (item: Story) => void;
 };
 
-function List({ list }: ListProps) {
+function List({ list, onRemoveItem }: ListProps) {
   return (
     <ul>
       {list.map((item) => (
-        <Item key={item.objectID} item={item} />
+        <Item
+          key={item.objectID}
+          item={item}
+          onRemoveItem={onRemoveItem}
+        />
       ))}
     </ul>
   );
@@ -131,9 +146,10 @@ function List({ list }: ListProps) {
 
 type ItemProps = {
   item: Story;
+  onRemoveItem: (item: Story) => void;
 };
 
-function Item({ item }: ItemProps) {
+function Item({ item, onRemoveItem }: ItemProps) {
   return (
     <li>
       <span>
@@ -142,6 +158,11 @@ function Item({ item }: ItemProps) {
       <span>{item.author}</span>
       <span>{item.num_comments}</span>
       <span>{item.points}</span>
+      <span>
+        <button type="button" onClick={() => onRemoveItem(item)}>
+          Dismiss
+        </button>
+      </span>
     </li>
   );
 }
