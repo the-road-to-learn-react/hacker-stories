@@ -75,7 +75,7 @@ type SearchProps = {
 
 function Search({ search, onSearch }: SearchProps) {
   return (
-    <div>
+    <>
       <label htmlFor="search">Search: </label>
       <input
         id="search"
@@ -83,7 +83,7 @@ function Search({ search, onSearch }: SearchProps) {
         value={search}
         onChange={onSearch}
       />
-    </div>
+    </>
   );
 }
 
