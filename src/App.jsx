@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import axios from 'axios';
 
 function storiesReducer(state, action) {
   switch (action.type) {
@@ -77,20 +78,12 @@ function App() {
 
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
 
-    fetch(getUrl(search))
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(
-            `Request failed with status code ${response.status}`
-          );
-        }
-
-        return response.json();
-      })
+    axios
+      .get(getUrl(search))
       .then((result) => {
         dispatchStories({
           type: 'STORIES_FETCH_SUCCESS',
-          payload: result.hits,
+          payload: result.data.hits,
         });
       })
       .catch((error) => {
