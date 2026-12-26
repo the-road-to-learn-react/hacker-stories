@@ -14,13 +14,18 @@ function storiesReducer(state, action) {
         ...state,
         isLoading: true,
         isError: false,
+        hasMore: false,
       };
     case 'STORIES_FETCH_SUCCESS':
       return {
         ...state,
         isLoading: false,
         isError: false,
-        data: action.payload,
+        data:
+          action.payload.page === 0
+            ? action.payload.list
+            : state.data.concat(action.payload.list),
+        hasMore: action.payload.hasMore,
       };
     case 'STORIES_FETCH_FAILURE':
       return {
@@ -56,7 +61,7 @@ const API_ENDPOINT =
   'https://hn.algolia.com/api/v1/search?tags=story&query=';
 
 function getUrl(search) {
-  return `${API_ENDPOINT}${encodeURIComponent(search.term)}`;
+  return `${API_ENDPOINT}${encodeURIComponent(search.term)}&page=${search.page}`;
 }
 
 function App() {
@@ -65,7 +70,9 @@ function App() {
     'React'
   );
 
-  const [searches, setSearches] = useState([{ term: searchTerm }]);
+  const [searches, setSearches] = useState([
+    { term: searchTerm, page: 0 },
+  ]);
   const search = searches[searches.length - 1];
   const lastSearches = searches
     .filter((entry) => entry.term)
@@ -73,6 +80,7 @@ function App() {
 
   const [stories, dispatchStories] = useReducer(storiesReducer, {
     data: [],
+    hasMore: false,
     isLoading: false,
     isError: false,
   });
@@ -87,7 +95,11 @@ function App() {
 
       dispatchStories({
         type: 'STORIES_FETCH_SUCCESS',
-        payload: result.data.hits,
+        payload: {
+          list: result.data.hits,
+          page: result.data.page,
+          hasMore: result.data.page + 1 < result.data.nbPages,
+        },
       });
     } catch (error) {
       console.error(error);
@@ -110,20 +122,26 @@ function App() {
     setSearchTerm(event.target.value);
   };
 
-  const handleSearch = (term) => {
+  const handleSearch = (term, page) => {
     setSearches(
-      searches.filter((entry) => entry.term !== term).concat({ term })
+      searches
+        .filter((entry) => entry.term !== term)
+        .concat({ term, page })
     );
   };
 
   const searchAction = (formData) => {
-    handleSearch(formData.get('search'));
+    handleSearch(formData.get('search'), 0);
   };
 
   const handleLastSearch = (term) => {
     setSearchTerm(term);
 
-    handleSearch(term);
+    handleSearch(term, 0);
+  };
+
+  const handleMore = () => {
+    handleSearch(search.term, search.page + 1);
   };
 
   return (
@@ -145,10 +163,14 @@ function App() {
 
       {stories.isError && <p>Something went wrong ...</p>}
 
-      {stories.isLoading ? (
-        <p>Loading ...</p>
-      ) : (
-        <List list={stories.data} onRemoveItem={handleRemoveStory} />
+      <List list={stories.data} onRemoveItem={handleRemoveStory} />
+
+      {stories.isLoading && <p>Loading ...</p>}
+
+      {stories.hasMore && (
+        <button type="button" onClick={handleMore}>
+          More
+        </button>
       )}
     </div>
   );
