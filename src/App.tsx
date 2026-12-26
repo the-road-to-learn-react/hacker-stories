@@ -10,6 +10,18 @@ type Story = {
   points: number;
 };
 
+function useStorageState(key: string, initialState: string) {
+  const [value, setValue] = useState(
+    localStorage.getItem(key) ?? initialState
+  );
+
+  useEffect(() => {
+    localStorage.setItem(key, value);
+  }, [value, key]);
+
+  return [value, setValue] as const;
+}
+
 function App() {
   const stories = [
     {
@@ -30,13 +42,10 @@ function App() {
     },
   ];
 
-  const [searchTerm, setSearchTerm] = useState(
-    localStorage.getItem('search') ?? 'React'
+  const [searchTerm, setSearchTerm] = useStorageState(
+    'search',
+    'React'
   );
-
-  useEffect(() => {
-    localStorage.setItem('search', searchTerm);
-  }, [searchTerm]);
 
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
