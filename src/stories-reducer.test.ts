@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { storiesReducer } from './stories-reducer';
+import type { StoriesAction } from './stories-reducer';
 
 const storyOne = {
   objectID: '1',
@@ -29,7 +30,10 @@ const state = {
 
 describe('storiesReducer', () => {
   it('removes a story', () => {
-    const action = { type: 'REMOVE_STORY', payload: storyOne };
+    const action: StoriesAction = {
+      type: 'REMOVE_STORY',
+      payload: storyOne,
+    };
 
     const newState = storiesReducer(
       { ...state, data: [storyOne, storyTwo] },
@@ -40,7 +44,7 @@ describe('storiesReducer', () => {
   });
 
   it('starts to load and forgets the last error', () => {
-    const action = { type: 'STORIES_FETCH_INIT' };
+    const action: StoriesAction = { type: 'STORIES_FETCH_INIT' };
 
     const newState = storiesReducer(
       { ...state, isError: true },
@@ -56,7 +60,7 @@ describe('storiesReducer', () => {
   });
 
   it('replaces the stories with the first page', () => {
-    const action = {
+    const action: StoriesAction = {
       type: 'STORIES_FETCH_SUCCESS',
       payload: { list: [storyTwo], page: 0, hasMore: false },
     };
@@ -75,7 +79,7 @@ describe('storiesReducer', () => {
   });
 
   it('adds the next page to the stories', () => {
-    const action = {
+    const action: StoriesAction = {
       type: 'STORIES_FETCH_SUCCESS',
       payload: { list: [storyTwo], page: 1, hasMore: true },
     };
@@ -94,7 +98,7 @@ describe('storiesReducer', () => {
   });
 
   it('keeps the stories when a request fails', () => {
-    const action = { type: 'STORIES_FETCH_FAILURE' };
+    const action: StoriesAction = { type: 'STORIES_FETCH_FAILURE' };
 
     const newState = storiesReducer(
       { ...state, isLoading: true },

@@ -1,6 +1,15 @@
 import { useState } from 'react';
 
-const SORTS = {
+import type { Story } from './types';
+
+type SortKey = 'NONE' | 'TITLE' | 'AUTHOR' | 'COMMENT' | 'POINT';
+
+type Sort = {
+  sortKey: SortKey;
+  isReverse: boolean;
+};
+
+const SORTS: Record<SortKey, (list: Story[]) => Story[]> = {
   NONE: (list) => list,
   TITLE: (list) =>
     list.toSorted((a, b) => a.title.localeCompare(b.title)),
@@ -11,13 +20,18 @@ const SORTS = {
   POINT: (list) => list.toSorted((a, b) => b.points - a.points),
 };
 
-function List({ list, onRemoveItem }) {
-  const [sort, setSort] = useState({
+type ListProps = {
+  list: Story[];
+  onRemoveItem: (item: Story) => void;
+};
+
+function List({ list, onRemoveItem }: ListProps) {
+  const [sort, setSort] = useState<Sort>({
     sortKey: 'NONE',
     isReverse: false,
   });
 
-  const handleSort = (sortKey) => {
+  const handleSort = (sortKey: SortKey) => {
     const isReverse = sort.sortKey === sortKey && !sort.isReverse;
 
     setSort({ sortKey, isReverse });
@@ -65,7 +79,12 @@ function List({ list, onRemoveItem }) {
   );
 }
 
-function Item({ item, onRemoveItem }) {
+type ItemProps = {
+  item: Story;
+  onRemoveItem: (item: Story) => void;
+};
+
+function Item({ item, onRemoveItem }: ItemProps) {
   return (
     <li>
       <span>

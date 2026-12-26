@@ -1,16 +1,24 @@
 import { useCallback, useEffect, useReducer, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import axios from 'axios';
 
 import { LastSearches } from './last-searches';
 import { List } from './list';
 import { SearchForm } from './search-form';
 import { storiesReducer } from './stories-reducer';
+import type { Search, Story } from './types';
 import { useStorageState } from './use-storage-state';
+
+type StoriesResponse = {
+  hits: Story[];
+  page: number;
+  nbPages: number;
+};
 
 const API_ENDPOINT =
   'https://hn.algolia.com/api/v1/search?tags=story&query=';
 
-function getUrl(search) {
+function getUrl(search: Search) {
   return `${API_ENDPOINT}${encodeURIComponent(search.term)}&page=${search.page}`;
 }
 
@@ -41,7 +49,7 @@ function App() {
     dispatchStories({ type: 'STORIES_FETCH_INIT' });
 
     try {
-      const result = await axios.get(getUrl(search));
+      const result = await axios.get<StoriesResponse>(getUrl(search));
 
       dispatchStories({
         type: 'STORIES_FETCH_SUCCESS',
@@ -61,18 +69,20 @@ function App() {
     handleFetchStories();
   }, [handleFetchStories]);
 
-  const handleRemoveStory = (item) => {
+  const handleRemoveStory = (item: Story) => {
     dispatchStories({
       type: 'REMOVE_STORY',
       payload: item,
     });
   };
 
-  const handleSearchInput = (event) => {
+  const handleSearchInput = (
+    event: ChangeEvent<HTMLInputElement>
+  ) => {
     setSearchTerm(event.target.value);
   };
 
-  const handleSearch = (term, page) => {
+  const handleSearch = (term: string, page: number) => {
     setSearches(
       searches
         .filter((entry) => entry.term !== term)
@@ -80,11 +90,11 @@ function App() {
     );
   };
 
-  const searchAction = (formData) => {
-    handleSearch(formData.get('search'), 0);
+  const searchAction = (formData: FormData) => {
+    handleSearch(formData.get('search') as string, 0);
   };
 
-  const handleLastSearch = (term) => {
+  const handleLastSearch = (term: string) => {
     setSearchTerm(term);
 
     handleSearch(term, 0);

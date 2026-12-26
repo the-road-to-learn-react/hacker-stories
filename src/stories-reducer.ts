@@ -1,4 +1,25 @@
-function storiesReducer(state, action) {
+import type { Story } from './types';
+
+type StoriesState = {
+  data: Story[];
+  hasMore: boolean;
+  isLoading: boolean;
+  isError: boolean;
+};
+
+export type StoriesAction =
+  | { type: 'STORIES_FETCH_INIT' }
+  | {
+      type: 'STORIES_FETCH_SUCCESS';
+      payload: { list: Story[]; page: number; hasMore: boolean };
+    }
+  | { type: 'STORIES_FETCH_FAILURE' }
+  | { type: 'REMOVE_STORY'; payload: Story };
+
+function storiesReducer(
+  state: StoriesState,
+  action: StoriesAction
+): StoriesState {
   switch (action.type) {
     case 'STORIES_FETCH_INIT':
       return {
@@ -31,8 +52,6 @@ function storiesReducer(state, action) {
           (story) => action.payload.objectID !== story.objectID
         ),
       };
-    default:
-      throw new Error('Unknown action: ' + action.type);
   }
 }
 

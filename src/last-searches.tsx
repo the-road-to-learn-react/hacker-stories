@@ -1,4 +1,14 @@
-function LastSearches({ lastSearches, onLastSearch }) {
+import type { Search } from './types';
+
+type LastSearchesProps = {
+  lastSearches: Search[];
+  onLastSearch: (term: string) => void;
+};
+
+function LastSearches({
+  lastSearches,
+  onLastSearch,
+}: LastSearchesProps) {
   return (
     <>
       {lastSearches.map((search) => (

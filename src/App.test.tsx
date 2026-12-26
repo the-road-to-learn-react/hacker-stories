@@ -4,6 +4,7 @@ import axios from 'axios';
 import { describe, expect, it, vi } from 'vitest';
 
 import App from './App';
+import type { Story } from './types';
 
 vi.mock('axios');
 
@@ -25,8 +26,10 @@ const storyTwo = {
   points: 5,
 };
 
-const mockPage = (hits, page, nbPages) => {
-  axios.get.mockResolvedValueOnce({ data: { hits, page, nbPages } });
+const mockPage = (hits: Story[], page: number, nbPages: number) => {
+  vi.mocked(axios.get).mockResolvedValueOnce({
+    data: { hits, page, nbPages },
+  });
 };
 
 const API_ENDPOINT =
@@ -62,7 +65,7 @@ describe('App', () => {
     const consoleError = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
-    axios.get.mockRejectedValueOnce(error);
+    vi.mocked(axios.get).mockRejectedValueOnce(error);
 
     render(<App />);
 
@@ -128,7 +131,7 @@ describe('App', () => {
 
   it('remembers only the last five searches', async () => {
     const user = userEvent.setup();
-    axios.get.mockResolvedValue({
+    vi.mocked(axios.get).mockResolvedValue({
       data: { hits: [], page: 0, nbPages: 0 },
     });
 

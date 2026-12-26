@@ -1,4 +1,14 @@
 import { useEffect, useRef } from 'react';
+import type { ChangeEvent, ReactNode } from 'react';
+
+type InputWithLabelProps = {
+  id: string;
+  value: string;
+  type?: string;
+  onInputChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  isFocused?: boolean;
+  children: ReactNode;
+};
 
 function InputWithLabel({
   id,
@@ -7,8 +17,8 @@ function InputWithLabel({
   onInputChange,
   isFocused,
   children,
-}) {
-  const inputRef = useRef(null);
+}: InputWithLabelProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isFocused && inputRef.current) {
