@@ -106,10 +106,8 @@ function App() {
     setSearchTerm(event.target.value);
   };
 
-  const handleSearchSubmit = (event) => {
-    event.preventDefault();
-
-    setSearch({ term: searchTerm });
+  const searchAction = (formData) => {
+    setSearch({ term: formData.get('search') });
   };
 
   return (
@@ -119,7 +117,7 @@ function App() {
       <SearchForm
         searchTerm={searchTerm}
         onSearchInput={handleSearchInput}
-        onSearchSubmit={handleSearchSubmit}
+        searchAction={searchAction}
       />
 
       <hr />
@@ -135,9 +133,9 @@ function App() {
   );
 }
 
-function SearchForm({ searchTerm, onSearchInput, onSearchSubmit }) {
+function SearchForm({ searchTerm, onSearchInput, searchAction }) {
   return (
-    <form onSubmit={onSearchSubmit}>
+    <form action={searchAction}>
       <InputWithLabel
         id="search"
         value={searchTerm}
@@ -177,6 +175,7 @@ function InputWithLabel({
       <input
         ref={inputRef}
         id={id}
+        name={id}
         type={type}
         value={value}
         onChange={onInputChange}
