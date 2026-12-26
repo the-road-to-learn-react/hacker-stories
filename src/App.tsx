@@ -96,7 +96,11 @@ function App() {
     'React'
   );
 
-  const [search, setSearch] = useState({ term: searchTerm });
+  const [searches, setSearches] = useState([{ term: searchTerm }]);
+  const search = searches[searches.length - 1];
+  const lastSearches = searches
+    .filter((entry) => entry.term)
+    .slice(-6, -1);
 
   const [stories, dispatchStories] = useReducer(storiesReducer, {
     data: [],
@@ -139,8 +143,20 @@ function App() {
     setSearchTerm(event.target.value);
   };
 
+  const handleSearch = (term: string) => {
+    setSearches(
+      searches.filter((entry) => entry.term !== term).concat({ term })
+    );
+  };
+
   const searchAction = (formData: FormData) => {
-    setSearch({ term: formData.get('search') as string });
+    handleSearch(formData.get('search') as string);
+  };
+
+  const handleLastSearch = (term: string) => {
+    setSearchTerm(term);
+
+    handleSearch(term);
   };
 
   return (
@@ -151,6 +167,11 @@ function App() {
         searchTerm={searchTerm}
         onSearchInput={handleSearchInput}
         searchAction={searchAction}
+      />
+
+      <LastSearches
+        lastSearches={lastSearches}
+        onLastSearch={handleLastSearch}
       />
 
       <hr />
@@ -232,6 +253,30 @@ function InputWithLabel({
         value={value}
         onChange={onInputChange}
       />
+    </>
+  );
+}
+
+type LastSearchesProps = {
+  lastSearches: Search[];
+  onLastSearch: (term: string) => void;
+};
+
+function LastSearches({
+  lastSearches,
+  onLastSearch,
+}: LastSearchesProps) {
+  return (
+    <>
+      {lastSearches.map((search) => (
+        <button
+          key={search.term}
+          type="button"
+          onClick={() => onLastSearch(search.term)}
+        >
+          {search.term}
+        </button>
+      ))}
     </>
   );
 }
