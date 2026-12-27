@@ -1,6 +1,6 @@
 # The Road to React: Source Code
 
-This repository holds the source code for the 2026 edition of the book "The Road to React". Every section of the book with code changes has its own branch, and on this page you will find all of them in the order of the book:
+This repository holds the source code for the 2027 edition of the book "The Road to React". Every section of the book with code changes has its own branch, and on this page you will find all of them in the order of the book. The names of the branches start with `2026`, because the code was written in that year:
 
 * **Code** shows you the whole project at the end of the section.
 * **Changes** shows you only the lines that were added or removed in the section. If your application doesn't work as expected, start here.
